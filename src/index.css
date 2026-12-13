@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-alabaster: #FAF9F6;
+  --color-obsidian: #0D0E11;
+  --color-charcoal: #1A1A1A;
+  --color-gold: #B89B5E;
+  --color-gold-dark: #9E8248;
+  --color-gold-light: #C8AD72;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Bespoke luxury range sliders for EMI Calculator */
+input[type="range"].valora-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].valora-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #B89B5E;
+  border: 2px solid #FAF9F6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.dark input[type="range"].valora-slider::-webkit-slider-thumb {
+  background: #C8AD72;
+  border-color: #0D0E11;
+}
+
+input[type="range"].valora-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].valora-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #B89B5E;
+  border: 2px solid #FAF9F6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.dark input[type="range"].valora-slider::-moz-range-thumb {
+  background: #C8AD72;
+  border-color: #0D0E11;
+}
+
+input[type="range"].valora-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(184, 155, 94, 0.28);
+}
+
+/* Smooth fade-in modal & tab panels */
+@keyframes valoraFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-valora-in {
+  animation: valoraFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-valora-in {
+    animation: none;
+  }
+}

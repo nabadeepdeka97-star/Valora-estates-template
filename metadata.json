@@ -1,0 +1,6 @@
+{
+  "name": "Valora Estates",
+  "description": "Private coastal villas and architectural sanctuaries across Alibaug, Goa, and South Mumbai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
